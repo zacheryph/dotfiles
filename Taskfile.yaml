@@ -8,7 +8,7 @@ tasks:
     desc: "Update Homebrew packages"
     silent: true
     cmds:
-      - brew update && brew upgrade
+      - brew update && brew upgrade --yes
 
   update-flakes:
     desc: "Update Nix Flake inputs"
