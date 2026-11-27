@@ -14,6 +14,11 @@
   programs.gh = {
     enable = true;
     gitCredentialHelper.enable = true;
+
+    extensions = [
+      pkgs.gh-dash
+      pkgs.gh-stack
+    ];
   };
 
   home.file.".agents/plugins/marketplace.json".source = ./files/agents-plugins/marketplace.json;
