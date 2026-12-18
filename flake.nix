@@ -3,20 +3,20 @@
   description = "Personal Operating Environment";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin?ref=nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin?ref=nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim?ref=nixos-26.05";
+      url = "github:nix-community/nixvim?ref=nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
