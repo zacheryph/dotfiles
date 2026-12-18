@@ -30,7 +30,6 @@
 
     # network
     curl
-    minio-client
     mtr
     nmap
     wget

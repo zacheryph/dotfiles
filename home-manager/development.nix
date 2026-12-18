@@ -17,5 +17,8 @@
     pgcli
     rustup
     valkey # for redis-cli
+
+    # getting files off hardware
+    android-file-transfer
   ];
 }

@@ -46,12 +46,10 @@
   homebrew = {
     enable = true;
     brews = [
-      "codeburn"
     ];
 
     casks = [
       "cleanupbuddy"
-      "cmux"
       "font-cascadia-code-nf"
       "font-monaspace-nf"
       "font-victor-mono-nerd-font"
