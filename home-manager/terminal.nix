@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   tmux-powerkit = pkgs.tmuxPlugins.mkTmuxPlugin {
     pluginName = "tmux-powerkit";
@@ -96,6 +101,37 @@ in
     };
   };
 
+  targets.darwin.defaults."com.googlecode.iterm2" = {
+    TabStyleWithAutomaticOption = 5; # Minimal
+    CopySelection = true;
+    OpenTmuxWindowsIn = 2;
+    AutoHideTmuxClientSession = true;
+
+    # Remember "New tmux Tab/Window" instead of launching a second control client.
+    NoSyncNewTabFromTmuxOpensTmux = true;
+    NoSyncNewTabFromTmuxOpensTmux_selection = 0;
+    NoSyncNewWindowFromTmuxOpensTmux = true;
+    NoSyncNewWindowFromTmuxOpensTmux_selection = 0;
+
+    HideTab = false;
+    HideTabCloseButton = true;
+    AddNewTabAtEndOfTabs = true;
+  };
+
+  # Merge appearance and startup settings into the existing Default profile.
+  home.activation.iterm2Profile =
+    let
+      inherit (config.programs.alacritty) settings theme;
+      palette =
+        lib.findFirst (lib.hasSuffix "/${theme}.toml") (throw "Missing Alacritty theme")
+          settings.general.import;
+      alacritty = config.xdg.configFile."alacritty/alacritty.toml".source;
+    in
+    lib.hm.dag.entryAfter [ "setDarwinDefaults" ] ''
+      run ${pkgs.python3}/bin/python3 ${./files/iterm2-profile.py} \
+        ${alacritty} ${palette} ${toString config.programs.tmux.historyLimit}
+    '';
+
   programs.tmux = {
     enable = true;
 
@@ -103,6 +139,7 @@ in
     clock24 = true;
     escapeTime = 0;
     historyLimit = 10000;
+    mouse = true;
     shortcut = "a";
     terminal = "tmux-256color";
 
@@ -130,6 +167,10 @@ in
     ];
 
     extraConfig = ''
+      # tmux-sensible can enable this when Alacritty starts the server first.
+      # iTerm2 control mode requires it off, regardless of the first client.
+      setw -g aggressive-resize off
+
       # 24 bit true-color
       set -sa terminal-overrides ",alacritty:Tc,xterm-256color:Tc,tmux-256color:Tc"
 
@@ -137,7 +178,14 @@ in
       set -gw automatic-rename on
       set -g set-titles on
 
-      # copy/pasta
+      # Copy on release without leaving scrollback. At the prompt, keep typing immediately.
+      set -s copy-command 'pbcopy'
+      bind -T copy-mode MouseDragEnd1Pane if-shell -F '#{scroll_position}' {
+        send-keys -X copy-pipe
+      } {
+        send-keys -X copy-pipe-and-cancel
+      }
+
       set -g default-command 'reattach-to-user-namespace $SHELL --login'
 
       # extended key support for agent harnesses

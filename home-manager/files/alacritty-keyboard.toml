@@ -2,3 +2,75 @@
 key = "Return"
 mods = "Shift"
 chars = "\u001b[13;2u"
+
+# Send the tmux prefix (Ctrl+A) followed by the window or pane shortcut.
+# Leave Cmd+W to Alacritty so closing the client preserves the session.
+[[keyboard.bindings]]
+key = "1"
+mods = "Command"
+chars = "\u00011"
+
+[[keyboard.bindings]]
+key = "2"
+mods = "Command"
+chars = "\u00012"
+
+[[keyboard.bindings]]
+key = "3"
+mods = "Command"
+chars = "\u00013"
+
+[[keyboard.bindings]]
+key = "4"
+mods = "Command"
+chars = "\u00014"
+
+[[keyboard.bindings]]
+key = "5"
+mods = "Command"
+chars = "\u00015"
+
+[[keyboard.bindings]]
+key = "6"
+mods = "Command"
+chars = "\u00016"
+
+[[keyboard.bindings]]
+key = "7"
+mods = "Command"
+chars = "\u00017"
+
+[[keyboard.bindings]]
+key = "8"
+mods = "Command"
+chars = "\u00018"
+
+[[keyboard.bindings]]
+key = "9"
+mods = "Command"
+chars = "\u00019"
+
+[[keyboard.bindings]]
+key = "T"
+mods = "Command"
+chars = "\u0001c"
+
+[[keyboard.bindings]]
+key = "["
+mods = "Command|Shift"
+chars = "\u0001p"
+
+[[keyboard.bindings]]
+key = "]"
+mods = "Command|Shift"
+chars = "\u0001n"
+
+[[keyboard.bindings]]
+key = "D"
+mods = "Command"
+chars = "\u0001|"
+
+[[keyboard.bindings]]
+key = "D"
+mods = "Command|Shift"
+chars = "\u0001-"
